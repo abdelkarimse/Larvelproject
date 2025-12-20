@@ -1,0 +1,104 @@
+{
+  "realm": "LaravelRealm",
+  "enabled": true,
+  "displayName": "Laravel Authentication Realm",
+
+  "registrationAllowed": true,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": true,
+  "rememberMe": true,
+  "verifyEmail": true,
+  "smtpServer": {
+    "host": "smtp.gmail.com",
+    "port": "587",
+    "from": "",
+    "auth": true,
+    "starttls": true,
+    "user": "",
+    "password": ""
+  },
+  "clients": [
+   {
+  "clientId": "laravel-app",
+  "enabled": true,
+  "protocol": "openid-connect",
+  "publicClient": false,
+  "secret": "",
+
+  "redirectUris": [
+    "http://127.0.0.1:8000/login/keycloak/callback"
+  ],
+  "webOrigins": [
+    "http://127.0.0.1:8000"
+  ],
+
+  "standardFlowEnabled": true,
+  "directAccessGrantsEnabled": false,
+
+  "defaultClientScopes": [
+    "web-origins",
+    "profile",
+    "email",
+    "roles"
+  ],
+
+  "optionalClientScopes": [
+    "address",
+    "phone"
+  ]
+}
+
+  ],
+
+  "identityProviders": [
+    {
+      "alias": "google",
+      "providerId": "google",
+      "enabled": true,
+      "displayName": "Google",
+      "config": {
+        "clientId": "",
+        "clientSecret": "",
+        "defaultScope": "openid email profile"
+      }
+    }
+  ],
+
+  "authenticationFlows": [
+    {
+      "alias": "browser",
+      "description": "Browser flow",
+      "providerId": "basic-flow",
+      "topLevel": true,
+      "builtIn": true,
+      "authenticationExecutions": [
+        {
+          "authenticator": "auth-cookie",
+          "requirement": "ALTERNATIVE"
+        },
+        {
+          "authenticator": "identity-provider-redirector",
+          "requirement": "ALTERNATIVE"
+        },
+        {
+          "authenticator": "auth-username-password-form",
+          "requirement": "REQUIRED"
+        },
+        {
+          "authenticator": "auth-otp-form",
+          "requirement": "REQUIRED"
+        }
+      ]
+    }
+  ],
+
+  "otpPolicyType": "totp",
+  "otpPolicyAlgorithm": "HmacSHA1",
+  "otpPolicyDigits": 6,
+  "otpPolicyPeriod": 30,
+
+  "requiredCredentials": ["password", "otp"],
+
+  "users": []
+}
